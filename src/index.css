@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@theme { --font-sans: Barlow, system-ui, sans-serif; --font-display: "Barlow Condensed", "Arial Narrow", sans-serif; }
+body { @apply bg-slate-100 text-slate-900 font-sans; }
+@layer components {
+  .panel { @apply rounded-md border border-slate-200 bg-white p-4 sm:p-5; }
+  .sheet { @apply border border-slate-300 bg-white p-4 sm:p-8; }
+  .heading { @apply mb-3 font-display text-2xl font-bold; }
+  .time { @apply w-16 shrink-0 font-display text-2xl font-bold tabular-nums; }
+  .field { @apply mt-1 block w-full rounded border border-slate-300 bg-white p-2 text-base font-normal; }
+  .btn { @apply cursor-pointer rounded border border-slate-300 bg-white px-3 py-1.5 font-medium hover:bg-slate-50; }
+  .btn-primary { @apply cursor-pointer rounded bg-slate-900 px-4 py-2 font-medium text-white disabled:opacity-60; }
+}
+@page { margin: 14mm; }
+@media print {
+  body { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .no-print { display: none !important; }
+  main { max-width: none !important; padding: 0 !important; }
+  .sheet { border: 0; padding: 0; }
+}
